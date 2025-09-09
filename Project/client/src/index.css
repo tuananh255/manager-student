@@ -1,0 +1,31 @@
+@import "tailwindcss";
+a{
+    color: white;
+    text-decoration: none;
+}
+.product{
+    border-radius: 10px;
+    overflow: hidden;
+}
+.product_img{
+    overflow: hidden;
+}
+.product_img img {
+    transition: transform 0.5s ease; /* Thêm chuyển động mượt */
+}
+.product:hover .product_img img{
+    transform: scale(1.1);
+}
+.product_des {
+    transition: background-color 0.5s ease, color 0.5s ease; /* hiệu ứng mượt */
+    padding: 10px;
+    /* border-radius: 10px; */
+}
+.product:hover .product_des{
+    background-color: #720513;
+    color: white;
+}
+.product:hover .btn-product{
+    background-color: white;
+    color: #c20b23 !important;
+}
