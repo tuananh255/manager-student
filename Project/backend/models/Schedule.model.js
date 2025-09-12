@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
+
 const scheduleSchema = new Schema({
   classId: { type: Schema.Types.ObjectId, ref: 'ClassSection', required: true },
   studentId: { type: Schema.Types.ObjectId, ref: 'Student' }, // optional, nếu muốn cá nhân hoá

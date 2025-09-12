@@ -16,8 +16,28 @@ import AdminLayout from './components/admin/AdminLayout'
 import ProtectedRoute from './components/ProtectedRoute '
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminLayoutDashboard from './components/admin/AdminLayoutDashboard'
-import ManagerStudent from './pages/admin/ManagerStudent'
-import ManagerTeacher from './pages/admin/ManagerTeacher'
+import StudentList from './pages/admin/StudentList'
+import StudentAdd from './pages/admin/StudentAdd'
+import StudentEdit from './pages/admin/StudentEdit'
+import GradeList from './pages/admin/GradeList'
+import TeacherList from './pages/admin/TeacherList'
+import TeacherAdd from './pages/admin/TeacherAdd'
+import TeacherEdit from './pages/admin/TeacherEdit'
+import AssignTeaching from './pages/admin/AssignTeaching'
+import ClassSectionList from './pages/admin/ClassSectionList'
+import ClassSectionForm from './components/admin/ClassSectionForm'
+import ScheduleManagement from './pages/admin/ScheduleManagement'
+import CourseManagement from './pages/admin/CourseManagement'
+import AdminProfile from './pages/admin/AdminProfile'
+import NotFoundPage from './pages/NotFoundPage'
+import TeacherProfile from './pages/teacher/TeacherProfile'
+import MyClasses from './pages/teacher/MyClasses'
+import ClassDetail from './pages/teacher/ClassDetail'
+import TeacherSchedule from './pages/teacher/TeacherSchedule'
+import TeacherClasses from './pages/teacher/TeacherClasses'
+import TeacherClassDetail from './pages/teacher/TeacherClassDetail'
+import TeacherGradeInput from './pages/teacher/TeacherGradeInput'
+import TeacherCourses from './pages/teacher/TeacherCourses'
 
 function App() {
 
@@ -44,13 +64,30 @@ function App() {
       </Route>
 
       <Route path="/giang-vien-login" element={<LoginTeacher />} />
-      <Route element={<ProtectedRoute allowedRoles={["teacher"]} />}>
-        <Route element={<TeacherLayout />}>
-          <Route element={<TeacherLayoutDashboard />}>
-            <Route path="/giang-vien-dashboard" element={<HomePageTeacher />} />
+        <Route element={<ProtectedRoute allowedRoles={["teacher"]} />}>
+          <Route element={<TeacherLayout />}>
+            <Route path="/teacher-dashboard" element={<TeacherLayoutDashboard />}>
+              <Route index element={<HomePageTeacher />} />
+              {/* hồ sơ */}
+              <Route path="profile" element={<TeacherProfile />} />
+              {/* lớp học của giáo viên */}
+              <Route path="my-classes" element={<MyClasses />} />
+              {/* danh sách chi tiết lớp */}
+              <Route path="classes-detail/:id" element={<ClassDetail />} />
+              {/* thời khoá biểu */}
+              <Route path="schedule" element={<TeacherSchedule />} />
+              {/* lớp học */}
+              <Route path="classes" element={<TeacherClasses />} />
+              {/* xem chi tiết lớp học */}
+              <Route path="classes/:classId" element={<TeacherClassDetail />} />
+              {/* nhập điểm sinh viên theo lớp */}
+              <Route path="classes/:classId/grades" element={<TeacherGradeInput />} />
+              {/* trang môn học đang dạy */}
+              <Route path="courses" element={<TeacherCourses />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
           </Route>
         </Route>
-      </Route>
 
         {/* Admin */}
       
@@ -58,8 +95,28 @@ function App() {
         <Route element={<AdminLayout />}>
           <Route path="/admin-dashboard" element={<AdminLayoutDashboard />}>
             <Route index element={<AdminDashboard />} />
-            <Route path="quan-ly-sinh-vien" element={<ManagerStudent />} />
-            <Route path="quan-ly-giang-vien" element={<ManagerTeacher />} />
+            {/* profile */}
+            <Route path="profile" element={<AdminProfile />} />
+            {/* giảng viên */}
+            <Route path="manager-teacher" element={<TeacherList />} />
+            <Route path="manager-teacher/add" element={<TeacherAdd />} />
+            <Route path="manager-teacher/update/:id" element={<TeacherEdit />} />
+            <Route path="manager-teacher/assign" element={<AssignTeaching />} />
+            {/* sinh viên */}
+            <Route path="manager-student" element={<StudentList />} />
+            <Route path="manager-student/add" element={<StudentAdd />} />
+            <Route path="manager-student/:id" element={<StudentEdit />} />
+            <Route path="manager-student/point" element={<GradeList />} />
+            {/* quản lý lớp học */}
+            <Route path="manager-class" element={<ClassSectionList />} />
+            <Route path="manager-sections/new" element={<ClassSectionForm />} />
+            <Route path="manager-sections/edit/:id" element={<ClassSectionForm />} />
+            {/* thời khoá bỉu */}
+            <Route path="schedulebyweek" element={<ScheduleManagement />} />
+            {/* quản lý môn học */}
+            <Route path="course" element={<CourseManagement />} />
+            <Route path="*" element={<NotFoundPage />} />
+            
           </Route>
         </Route>
       </Route>
