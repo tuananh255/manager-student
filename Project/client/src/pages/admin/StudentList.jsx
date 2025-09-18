@@ -6,8 +6,12 @@ export default function StudentList() {
   const [students, setStudents] = useState([]);
 
   const fetchStudents = async () => {
-    const res = await axios.get("http://localhost:5000/api/students");
-    setStudents(res.data);
+    try {
+      const res = await axios.get("http://localhost:5000/api/students");
+      setStudents(res.data.data); // vì API trả về { data, total, page }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   useEffect(() => {
@@ -16,8 +20,12 @@ export default function StudentList() {
 
   const handleDelete = async (id) => {
     if (window.confirm("Bạn có chắc muốn xoá sinh viên này?")) {
-      await axios.delete(`http://localhost:5000/api/students/${id}`);
-      fetchStudents();
+      try {
+        await axios.delete(`http://localhost:5000/api/students/${id}`);
+        fetchStudents();
+      } catch (err) {
+        console.error(err);
+      }
     }
   };
 
@@ -37,6 +45,8 @@ export default function StudentList() {
             <th className="border px-3 py-2">Mã SV</th>
             <th className="border px-3 py-2">Họ tên</th>
             <th className="border px-3 py-2">Lớp</th>
+            <th className="border px-3 py-2">Khoa</th>
+            <th className="border px-3 py-2">Ngành</th>
             <th className="border px-3 py-2">Hành động</th>
           </tr>
         </thead>
@@ -46,9 +56,11 @@ export default function StudentList() {
               <td className="border px-3 py-2">{s.studentCode}</td>
               <td className="border px-3 py-2">{s.fullName}</td>
               <td className="border px-3 py-2">{s.className}</td>
+              <td className="border px-3 py-2">{s.facultyId?.name || ""}</td>
+              <td className="border px-3 py-2">{s.majorId?.name || ""}</td>
               <td className="border px-3 py-2">
                 <Link
-                  to={`/admin/students/edit/${s._id}`}
+                  to={`/admin-dashboard/manager-student/${s._id}`}
                   className="px-3 py-1 bg-yellow-500 text-white rounded mr-2"
                 >
                   ✏️ Sửa

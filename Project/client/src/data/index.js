@@ -68,62 +68,74 @@ export const menuAdmin = [
   { path: "/admin-dashboard", label: "Trang chủ" },
 
   {
-    label: "Quản lý sinh viên",
-    children: [
-      { path: "/admin-dashboard/manager-student", label: "Danh sách sinh viên" },
-      { path: "/admin-dashboard/manager-student/add", label: "Thêm sinh viên" },
-      { path: "/admin-dashboard/manager-student/point", label: "Quản lý điểm" },
-    ],
-  },
-
-  {
     label: "Quản lý giảng viên",
     children: [
       { path: "/admin-dashboard/manager-teacher", label: "Danh sách giảng viên" },
-      { path: "/admin-dashboard/manager-teacher/add", label: "Thêm giảng viên" },
-      // { path: "/admin-dashboard/manager-teacher/assign", label: "Phân công giảng dạy" },
+      { path: "/admin-dashboard/manager-teacher/assign", label: "Phân công giảng dạy" },
     ],
   },
 
   {
-    label: "Quản lý lớp học",
+    label: "Quản lý sinh viên",
     children: [
-      { path: "/admin-dashboard/manager-class", label: "Danh sách lớp học" },
-      { path: "/admin-dashboard/schedulebyweek", label: "Thời khoá biểu" },
-    ],
-  },
-
-  {
-    label: "Quản lý môn học",
-    children: [
-      { path: "/admin-dashboard/course", label: "Danh sách môn học" },
+      { path: "/admin-dashboard/manager-student", label: "Danh sách sinh viên" },
+      { path: "/admin-dashboard/manager-student/point", label: "Quản lý điểm" },
+      { path: "/admin-dashboard/manager-student/enrollment", label: "Quản lý đăng ký học phần" },
     ],
   },
 
   // {
-  //   label: "Quản lý tài khoản",
+  //   label: "Quản lý lớp học phần",
   //   children: [
-  //     { path: "/admin-dashboard/tai-khoan", label: "Danh sách tài khoản" },
-  //     { path: "/admin-dashboard/phan-quyen", label: "Phân quyền" },
+  //     { path: "/admin-dashboard/manager-class", label: "Danh sách lớp học phần" },
+  //     { path: "/admin-dashboard/manager-class/add", label: "Mở lớp học phần" },
+  //     { path: "/admin-dashboard/schedulebyweek", label: "Thời khoá biểu" },
+  //   ],
+  // },
+  {
+    label: "Quản lý khoa/ngành",
+    children: [
+      { path: "/admin-dashboard/faculty", label: "Danh sách khoa" },
+      { path: "/admin-dashboard/major", label: "Danh sách ngành" },
+    ],
+  },
+  {
+    label: "Quản lý môn học",
+    children: [
+      { path: "/admin-dashboard/course", label: "Danh sách môn học" },
+      { path: "/admin-dashboard/curriculum", label: "Chương trình đào tạo" },
+    ],
+  },
+
+ 
+
+  // {
+  //   label: "Quản lý học kỳ",
+  //   children: [
+  //     { path: "/admin-dashboard/semester", label: "Danh sách học kỳ" },
+  //     { path: "/admin-dashboard/semester/add", label: "Thêm học kỳ" },
+  //   ],
+  // },
+
+  // {
+  //   label: "Hệ thống",
+  //   children: [
+  //     { path: "/admin-dashboard/users", label: "Quản lý tài khoản" },
+  //     { path: "/admin-dashboard/roles", label: "Phân quyền" },
+  //     { path: "/admin-dashboard/logs", label: "Nhật ký hệ thống" },
+  //     { path: "/admin-dashboard/settings", label: "Cài đặt" },
   //   ],
   // },
 
   // {
   //   label: "Thông báo",
   //   children: [
-  //     { path: "/admin-dashboard/thong-bao", label: "Danh sách thông báo" },
-  //     { path: "/admin-dashboard/thong-bao/them-moi", label: "Gửi thông báo" },
+  //     { path: "/admin-dashboard/notifications", label: "Danh sách thông báo" },
+  //     { path: "/admin-dashboard/notifications/add", label: "Gửi thông báo" },
   //   ],
   // },
-
-  {
-    label: "Hệ thống",
-    children: [
-      { path: "/admin-dashboard/cai-dat", label: "Cài đặt" },
-      { path: "/admin-dashboard/logs", label: "Nhật ký hệ thống" },
-    ],
-  },
 ];
+
 export const menuTeacher = [
   { path: "/teacher-dashboard", label: "Trang chủ" },
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
 import StudentForm from "../../components/admin/StudentForm";
 
 export default function StudentEdit() {
@@ -9,24 +9,23 @@ export default function StudentEdit() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/students/${id}`).then((res) => {
-      setStudent(res.data);
-    });
+    axios.get(`http://localhost:5000/api/students/${id}`).then((res) => setStudent(res.data.data));
   }, [id]);
 
   const handleSubmit = async (data) => {
-    await axios.put(`http://localhost:5000/api/students/${id}`, data);
-    navigate("/admin/students");
+    try {
+      await axios.put(`http://localhost:5000/api/students/${id}`, data);
+      navigate("/admin-dashboard/manager-student");
+    } catch (err) {
+      console.error(err);
+      alert("Cập nhật sinh viên thất bại!");
+    }
   };
 
   return (
     <div className="p-6">
       <h1 className="text-xl font-bold mb-4">✏️ Cập nhật sinh viên</h1>
-      {student ? (
-        <StudentForm initialData={student} onSubmit={handleSubmit} />
-      ) : (
-        <p>Đang tải dữ liệu...</p>
-      )}
+      {student ? <StudentForm initialData={student} onSubmit={handleSubmit} /> : <p>Đang tải dữ liệu...</p>}
     </div>
   );
 }

@@ -7,6 +7,11 @@ const cookieParser = require("cookie-parser");
 const morgan = require("morgan");
 const dbConnect = require("./config/dbConnect");
 const userRoutes = require("./routers/userRoutes");
+const facultyRoutes = require("./routers/facultyRoutes");
+const majorRoutes = require("./routers/majorRoutes");
+const courseRoutes = require("./routers/courseRoutes");
+const teacherRoutes = require("./routers/teacherRoutes");
+const studentRoutes = require("./routers/studentRoutes");
 // const dotenv = require('dotenv/config')
 // console.log(dotenv.api)
 
@@ -27,10 +32,11 @@ app.use(cookieParser());
 
 
 app.use("/api/auth", userRoutes);
-
-
-
-
+app.use("/api/teachers", teacherRoutes);
+app.use("/api/students", studentRoutes);
+app.use("/api/faculties", facultyRoutes);
+app.use("/api/majors", majorRoutes);
+app.use("/api/courses", courseRoutes);
 app.listen(PORT, () => {
   console.log(
     `Server is running at PORT ${PORT}`

@@ -1,14 +1,18 @@
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import StudentForm from "../../components/admin/StudentForm";
-
 
 export default function StudentAdd() {
   const navigate = useNavigate();
 
   const handleSubmit = async (data) => {
-    await axios.post("http://localhost:5000/api/students", data);
-    navigate("/admin/students"); // quay lại danh sách
+    try {
+      await axios.post("http://localhost:5000/api/students", data);
+      navigate("/admin-dashboard/manager-student");
+    } catch (err) {
+      console.error(err);
+      alert("Thêm sinh viên thất bại!");
+    }
   };
 
   return (
