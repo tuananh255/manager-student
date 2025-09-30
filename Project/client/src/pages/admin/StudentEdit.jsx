@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import StudentForm from "../../components/admin/StudentForm";
+import toast from "react-hot-toast";
 
 export default function StudentEdit() {
   const { id } = useParams();
@@ -16,9 +17,10 @@ export default function StudentEdit() {
     try {
       await axios.put(`http://localhost:5000/api/students/${id}`, data);
       navigate("/admin-dashboard/manager-student");
+      toast.success("Cập nhật sinh viên thành công !")
     } catch (err) {
       console.error(err);
-      alert("Cập nhật sinh viên thất bại!");
+      toast.success("Cập nhật sinh viên thất bại!");
     }
   };
 

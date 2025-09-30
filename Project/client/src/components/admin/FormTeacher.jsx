@@ -16,20 +16,30 @@ export default function TeacherForm({ faculties, majors, defaultValues, onSave, 
     degree: "",
     facultyId: "",
     majorIds: [],
+    // thêm field cho User
+    username: "",
+    password: "",
   });
 
   useEffect(() => {
-    if (defaultValues) {
-      setForm({
-        ...form,
-        ...defaultValues,
-        dob: defaultValues.dob ? defaultValues.dob.split("T")[0] : "",
-        majorIds: defaultValues.majorIds?.map(m => m._id) || [],
-        facultyId: defaultValues.facultyId?._id || "",
-      });
-    }
-  }, [defaultValues]);
-
+  if (defaultValues) {
+    setForm({
+      teacherCode: defaultValues.teacherCode || "",
+      fullName: defaultValues.fullName || "",
+      dob: defaultValues.dob ? defaultValues.dob.substring(0, 10) : "", 
+      gender: defaultValues.gender || "",
+      address: defaultValues.address || "",
+      phone: defaultValues.phone || "",
+      email: defaultValues.email || "",
+      degree: defaultValues.degree || "",
+      facultyId: defaultValues?.facultyId?._id || "",
+      majorIds: defaultValues.majorIds || [],
+      username: defaultValues?.userId?.username || "",
+      password: "", // luôn trống
+    });
+  }
+}, [defaultValues]);
+  console.log(defaultValues)
   const handleSubmit = (e) => {
     e.preventDefault();
     onSave(form);
@@ -39,6 +49,8 @@ export default function TeacherForm({ faculties, majors, defaultValues, onSave, 
     <form onSubmit={handleSubmit} className="space-y-4 mt-4">
       <div><Label>Mã giảng viên</Label><Input value={form.teacherCode} onChange={e => setForm({ ...form, teacherCode: e.target.value })} required/></div>
       <div><Label>Họ và tên</Label><Input value={form.fullName} onChange={e => setForm({ ...form, fullName: e.target.value })} required/></div>
+      <div><Label>Tài khoản đăng nhập</Label><Input value={form.username} onChange={e => setForm({ ...form, username: e.target.value })} required/></div>
+      <div><Label>Mật khẩu</Label><Input type="password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} required={!defaultValues} placeholder={defaultValues ? "Để trống nếu không đổi mật khẩu" : ""}/></div>
       <div><Label>Ngày sinh</Label><Input type="date" value={form.dob} onChange={e => setForm({ ...form, dob: e.target.value })}/></div>
       <div>
         <Label>Giới tính</Label>

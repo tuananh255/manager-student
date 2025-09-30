@@ -130,3 +130,22 @@ exports.deleteCourse = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+exports.getCoursesByTeacher = async (req, res) => {
+  try {
+    const { teacherId } = req.params;
+    if (!teacherId) return res.status(400).json({ error: "teacherId required" });
+
+    const courses = await Course.find({ teacherIds: teacherId })
+      .populate({
+        path: "majorId",
+        select: "name facultyId",
+        populate: { path: "facultyId", select: "name" }
+      })
+      .populate("teacherIds", "fullName teacherCode email");
+
+    res.json(courses);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err.message });
+  }
+};

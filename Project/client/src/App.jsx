@@ -41,6 +41,11 @@ import TeacherCourses from './pages/teacher/TeacherCourses'
 import FacultyPage from './pages/admin/FacultyPage'
 import { Toaster } from 'react-hot-toast'
 import MajorPage from './pages/admin/MajorPage'
+import EnrollmentAdmin from './pages/admin/EnrollmentAdmin'
+import RegisterClassSection from './pages/student/RegisterClassSection'
+import SemesterList from './pages/admin/SemesterList'
+import ClassSectionDetail from './pages/admin/ClassSectionDetail'
+import StudentGrades from './pages/student/StudentGrades'
 
 function App() {
 
@@ -56,14 +61,18 @@ function App() {
 
       <Route element={<StudenLayout />}>
         <Route path="/sinh-vien-login" element={<LoginStuden />} />
-        {/* <Route element={<ProtectedRoute allowedRoles={["student"]} />}> */}
+        <Route element={<ProtectedRoute allowedRoles={["student"]} />}>
           <Route element={<StudenLayoutDashboard />}>
             <Route path="/sinh-vien-dashboard" element={<HomePageStuden />} />
             <Route path="/sinh-vien-dashboard/thong-tin" element={<InfoAllStudent/>} />
             <Route path="/sinh-vien-dashboard/lich-theo-tuan" element={<ScheduleByWeek/>} />
             <Route path="/sinh-vien-dashboard/lich-thi-theo-tuan" element={<ScheduleByWeek/>} />
+            <Route path="/sinh-vien-dashboard/dang-ky-hoc-phan" element={<RegisterClassSection/>} />
+            <Route path="/sinh-vien-dashboard/diem" element={<StudentGrades/>} />
+            <Route path="*" element={<NotFoundPage />} />
+            
           </Route>
-        {/* </Route> */}
+        </Route>
       </Route>
 
       <Route path="/giang-vien-login" element={<LoginTeacher />} />
@@ -115,6 +124,9 @@ function App() {
             <Route path="manager-class" element={<ClassSectionList />} />
             <Route path="manager-sections/new" element={<ClassSectionForm />} />
             <Route path="manager-sections/edit/:id" element={<ClassSectionForm />} />
+            {/* quản lí lớp học phần */}
+            <Route path="manager-enrollment" element={<EnrollmentAdmin />} />
+             <Route path="manager-enrollment/:id" element={<ClassSectionDetail />} />
             {/* thời khoá bỉu */}
             <Route path="schedulebyweek" element={<ScheduleManagement />} />
             {/* quản lý môn học */}
@@ -122,6 +134,7 @@ function App() {
             {/* khoa */}
             <Route path="faculty" element={<FacultyPage />} />
             <Route path="major" element={<MajorPage />} />
+            <Route path="semester" element={<SemesterList />} />
             <Route path="*" element={<NotFoundPage />} />
             
           </Route>

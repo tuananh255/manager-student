@@ -25,4 +25,4 @@ userId: { type: Schema.Types.ObjectId, ref: "User", unique: true, sparse: true }
 
 }, { timestamps: true });
 
-module.exports = mongoose.model("Student", studentSchema);
+module.exports = mongoose.model("Student", studentSchema,"students");

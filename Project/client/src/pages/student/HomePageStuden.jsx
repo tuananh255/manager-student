@@ -1,4 +1,6 @@
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import axios from "axios";
 import {
   BarChart,
   Calendar,
@@ -13,6 +15,33 @@ import Meta from "../../components/Meta";
 
 export default function HomePageStuden() {
   const location = useLocation();
+  const [student, setStudent] = useState(null);
+
+  useEffect(() => {
+    const storedProfile = sessionStorage.getItem("user");
+    if (!storedProfile) return;
+
+    const data = JSON.parse(storedProfile);
+    const userId = data._id || data.id;
+
+    const fetchStudent = async () => {
+      try {
+        const res = await axios.get(
+          `http://localhost:5000/api/students/by-user/${userId}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`, // nếu backend cần auth
+            },
+          }
+        );
+        setStudent(res.data.data);
+      } catch (err) {
+        console.error("Error fetching student info:", err);
+      }
+    };
+
+    fetchStudent();
+  }, []);
 
   const tabs = [
     { path: "/sinh-vien-dashboard/ket-qua-hoc-tap", label: "Kết quả học tập", icon: <BarChart size={16} /> },
@@ -25,9 +54,12 @@ export default function HomePageStuden() {
     { path: "/sinh-vien-dashboard/phieu-thu-truc-tiep", label: "Phiếu thu trực tiếp", icon: <Receipt size={16} /> },
   ];
 
+  if (!student) return <p>Đang tải thông tin sinh viên...</p>;
+
   return (
     <div className="p-6 space-y-6 text-black">
-      <Meta title='DashBoard sinh viên' description='DashBoard sinh viên'/>
+      <Meta title="DashBoard sinh viên" description="DashBoard sinh viên" />
+
       {/* Phần trên: Thông tin + Lịch học/thi */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Thông tin sinh viên */}
@@ -35,19 +67,19 @@ export default function HomePageStuden() {
           <h2 className="text-lg font-semibold mb-4">Thông tin sinh viên</h2>
           <div className="flex gap-4">
             <img
-              src="https://tse2.mm.bing.net/th?id=OIF.QvsTk5g6jP9wjsRNDk%2fhfA&pid=Api&P=0&h=220"
+              src={student.avatarUrl || "https://tse2.mm.bing.net/th?id=OIF.QvsTk5g6jP9wjsRNDk%2fhfA&pid=Api&P=0&h=220"}
               alt="avatar"
               className="w-24 h-24 rounded-full border"
             />
             <div className="space-y-1 text-sm">
-              <p><strong>MSSV:</strong> 123456</p>
-              <p><strong>Họ tên:</strong> Nguyễn Văn A</p>
-              <p><strong>Giới tính:</strong> Nam</p>
-              <p><strong>Ngày sinh:</strong> 01/01/2000</p>
-              <p><strong>Nơi sinh:</strong> Đà Nẵng</p>
-              <p><strong>Lớp học:</strong> CNTT01</p>
-              <p><strong>Khoá học:</strong> 2020 - 2024</p>
-              <p><strong>Ngành:</strong> Công nghệ thông tin</p>
+              <p><strong>MSSV:</strong> {student.studentCode}</p>
+              <p><strong>Họ tên:</strong> {student.fullName}</p>
+              <p><strong>Giới tính:</strong> {student.gender}</p>
+              <p><strong>Ngày sinh:</strong> {new Date(student.dob).toLocaleDateString()}</p>
+              <p><strong>Nơi sinh:</strong> {student.address}</p>
+              <p><strong>Lớp học:</strong> {student.className}</p>
+              <p><strong>Khoá học:</strong> {student.courseYear} - {student.courseYear + 4}</p>
+              <p><strong>Ngành:</strong> {student.majorId?.name}</p>
             </div>
           </div>
         </div>
@@ -87,7 +119,7 @@ export default function HomePageStuden() {
             <Link
               key={tab.path}
               to={tab.path}
-              className={`flex items-center text-black gap-2 rounded-3xl px-4 py-5 border text-sm font-medium  transition ${
+              className={`flex items-center text-black gap-2 rounded-3xl px-4 py-5 border text-sm font-medium transition ${
                 location.pathname === tab.path
                   ? "border-indigo-500 text-indigo-600"
                   : "hover:!text-white hover:!bg-[#c41313]"
@@ -114,24 +146,23 @@ export default function HomePageStuden() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="p-2 border">Lập trình Web</td>
-                <td className="p-2 border">3</td>
-                <td className="p-2 border">8.5</td>
-                <td className="p-2 border">Giỏi</td>
-              </tr>
-              <tr>
-                <td className="p-2 border">Cơ sở dữ liệu</td>
-                <td className="p-2 border">3</td>
-                <td className="p-2 border">7.0</td>
-                <td className="p-2 border">Khá</td>
-              </tr>
-              <tr>
-                <td className="p-2 border">Mạng máy tính</td>
-                <td className="p-2 border">3</td>
-                <td className="p-2 border">6.0</td>
-                <td className="p-2 border">Trung bình</td>
-              </tr>
+              {/* Nếu muốn, bạn có thể render kết quả thật từ student.enrolledCourses */}
+              {student.enrolledCourses.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="p-2 border text-center text-gray-500">
+                    Chưa có kết quả học tập
+                  </td>
+                </tr>
+              ) : (
+                student.enrolledCourses.map((course) => (
+                  <tr key={course._id}>
+                    <td className="p-2 border">{course.name}</td>
+                    <td className="p-2 border">{course.credit}</td>
+                    <td className="p-2 border">{course.grade || "-"}</td>
+                    <td className="p-2 border">{course.rank || "-"}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

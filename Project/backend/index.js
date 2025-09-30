@@ -12,9 +12,11 @@ const majorRoutes = require("./routers/majorRoutes");
 const courseRoutes = require("./routers/courseRoutes");
 const teacherRoutes = require("./routers/teacherRoutes");
 const studentRoutes = require("./routers/studentRoutes");
-// const dotenv = require('dotenv/config')
-// console.log(dotenv.api)
-
+const enrollmentRoutes = require("./routers/enrollmentRoutes");
+const classSectionRoutes = require("./routers/classSectionRoutes");
+const semesterRoutes = require("./routers/semesterRoutes");
+const scheduleRoutes = require("./routers/scheduleRoutes");
+const gradeRoutes = require("./routers/grade");
 
 dbConnect()
 app.use(cors({
@@ -37,6 +39,13 @@ app.use("/api/students", studentRoutes);
 app.use("/api/faculties", facultyRoutes);
 app.use("/api/majors", majorRoutes);
 app.use("/api/courses", courseRoutes);
+app.use("/api/enrollments", enrollmentRoutes);
+app.use("/api/classsections", classSectionRoutes);
+app.use("/api/semesters", semesterRoutes);
+app.use("/api/schedules", scheduleRoutes);
+app.use("/api/grades", gradeRoutes);
+
+
 app.listen(PORT, () => {
   console.log(
     `Server is running at PORT ${PORT}`

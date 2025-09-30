@@ -2,26 +2,43 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { Save, ArrowLeft } from "lucide-react";
+import toast from "react-hot-toast";
 
 export default function ClassSectionForm() {
   const { id } = useParams(); // lấy id từ URL nếu có (edit)
   const navigate = useNavigate();
   const isEdit = Boolean(id);
+  const handleCourseChange = async (e) => {
+    const value = e.target.value;
+    setFormData((prev) => ({ ...prev, courseId: value, teacherId: "" }));
+
+    if (value) {
+      try {
+        const res = await axios.get(`http://localhost:5000/api/teachers/by-course/${value}`);
+        setTeachers(res.data);
+      } catch (err) {
+        console.error(err);
+        toast.error("Không thể tải giảng viên phù hợp");
+      }
+    } else {
+      setTeachers([]);
+    }
+  };
 
   const [courses, setCourses] = useState([]);
   const [teachers, setTeachers] = useState([]);
+  const [semesters, setSemesters] = useState([]);
   const [formData, setFormData] = useState({
     courseId: "",
     teacherId: "",
     classCode: "",
-    semester: "",
-    year: "",
+    semesterId: "",
     location: "",
     maxStudents: 60,
     status: "open",
   });
 
-  // Lấy dữ liệu courses & teachers để select
+  // Lấy dữ liệu courses, teachers, semesters
   useEffect(() => {
     fetchOptions();
     if (isEdit) {
@@ -31,23 +48,36 @@ export default function ClassSectionForm() {
 
   const fetchOptions = async () => {
     try {
-      const [courseRes, teacherRes] = await Promise.all([
+      const [courseRes, teacherRes, semesterRes] = await Promise.all([
         axios.get("http://localhost:5000/api/courses"),
         axios.get("http://localhost:5000/api/teachers"),
+        axios.get("http://localhost:5000/api/semesters"),
       ]);
       setCourses(courseRes.data);
       setTeachers(teacherRes.data);
+      setSemesters(semesterRes.data);
     } catch (error) {
       console.error("Error fetching options:", error);
+      toast.error("Không thể tải dữ liệu chọn lọc");
     }
   };
 
   const fetchClassSection = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/class-sections/${id}`);
-      setFormData(res.data);
+      const res = await axios.get(`http://localhost:5000/api/classsections/${id}`);
+      const data = res.data;
+      setFormData({
+        courseId: data.courseId?._id || "",
+        teacherId: data.teacherId?._id || "",
+        classCode: data.classCode || "",
+        semesterId: data.semesterId?._id || "",
+        location: data.location || "",
+        maxStudents: data.maxStudents || 60,
+        status: data.status || "open",
+      });
     } catch (error) {
       console.error("Error fetching class section:", error);
+      toast.error("Không thể tải lớp học phần");
     }
   };
 
@@ -60,16 +90,16 @@ export default function ClassSectionForm() {
     e.preventDefault();
     try {
       if (isEdit) {
-        await axios.put(`http://localhost:5000/api/class-sections/${id}`, formData);
-        alert("Cập nhật lớp học phần thành công!");
+        await axios.put(`http://localhost:5000/api/classsections/${id}`, formData);
+        toast.success("Cập nhật lớp học phần thành công!");
       } else {
-        await axios.post("http://localhost:5000/api/class-sections", formData);
-        alert("Thêm lớp học phần thành công!");
+        await axios.post("http://localhost:5000/api/classsections", formData);
+        toast.success("Thêm lớp học phần thành công!");
       }
-      navigate("/admin-dashboard/class-sections");
+      navigate("/admin-dashboard/manager-class");
     } catch (error) {
       console.error("Error saving class section:", error);
-      alert("Có lỗi xảy ra khi lưu dữ liệu.");
+      toast.error("Có lỗi xảy ra khi lưu dữ liệu.");
     }
   };
 
@@ -98,7 +128,7 @@ export default function ClassSectionForm() {
             <select
               name="courseId"
               value={formData.courseId}
-              onChange={handleChange}
+              onChange={handleCourseChange}
               className="w-full border rounded-lg px-4 py-2"
               required
             >
@@ -129,6 +159,25 @@ export default function ClassSectionForm() {
             </select>
           </div>
 
+          {/* Semester */}
+          <div>
+            <label className="block text-gray-700 font-medium mb-1">Học kỳ</label>
+            <select
+              name="semesterId"
+              value={formData.semesterId}
+              onChange={handleChange}
+              className="w-full border rounded-lg px-4 py-2"
+              required
+            >
+              <option value="">-- Chọn học kỳ --</option>
+              {semesters.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.name} ({s.year})
+                </option>
+              ))}
+            </select>
+          </div>
+
           {/* Class Code */}
           <div>
             <label className="block text-gray-700 font-medium mb-1">Mã lớp học phần</label>
@@ -141,32 +190,6 @@ export default function ClassSectionForm() {
               placeholder="VD: CT101"
               required
             />
-          </div>
-
-          {/* Semester & Year */}
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-gray-700 font-medium mb-1">Học kỳ</label>
-              <input
-                type="text"
-                name="semester"
-                value={formData.semester}
-                onChange={handleChange}
-                className="w-full border rounded-lg px-4 py-2"
-                placeholder="VD: HK1"
-              />
-            </div>
-            <div>
-              <label className="block text-gray-700 font-medium mb-1">Năm học</label>
-              <input
-                type="text"
-                name="year"
-                value={formData.year}
-                onChange={handleChange}
-                className="w-full border rounded-lg px-4 py-2"
-                placeholder="VD: 2025"
-              />
-            </div>
           </div>
 
           {/* Location */}

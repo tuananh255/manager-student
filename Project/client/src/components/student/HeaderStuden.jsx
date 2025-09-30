@@ -1,159 +1,108 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { IoHomeSharp,IoNotifications  } from "react-icons/io5";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
+import { IoHomeSharp, IoNotifications } from "react-icons/io5";
+import toast from "react-hot-toast";
 
+export default function HeaderStudent() {
+  const [user, setUser] = useState(null);
+  const [userOpen, setUserOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
-export default function HeaderStuden() {
-  const users = [
-    {
-      name: "James Washington",
-      image:
-        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=50",
-    },
-    {
-      name: "Richard Nelson",
-      image:
-        "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=50",
-    },
-    {
-      name: "Donald Jackman",
-      image:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=50&h=50&auto=format&fit=crop",
-    },
-  ];
+  // Lấy thông tin user từ sessionStorage
+  useEffect(() => {
+    const storedUser = sessionStorage.getItem("user");
+    if (storedUser) setUser(JSON.parse(storedUser));
+  }, []);
 
-  const [menuOpen, setMenuOpen] = React.useState(false); // mobile menu
-  const [userOpen, setUserOpen] = React.useState(false); // user dropdown
-  const [selectedUser, setSelectedUser] = React.useState(users[0]);
-
-  const handleSelect = (user) => {
-    setSelectedUser(user);
-    setUserOpen(false);
+  const handleLogout = () => {
+    sessionStorage.removeItem("user");
+    toast.success("Đăng xuất thành công")
+    navigate("/sinh-vien-login");
   };
 
-  const NavLinks = () => (
-    <>
-        <Link to="/sinh-vien-dashboard" className="text-white flex items-center gap-2 hover:!text-[#f5bfbf] font-bold">
-        <IoHomeSharp/>
-        Trang chủ
-      </Link>
-        <Link to="/about" className="text-white flex items-center gap-2 hover:!text-[#f5bfbf] font-bold">
-        <IoNotifications />
-        Tin tức
-      </Link>
-    </>
+  const NavLinks = ({ isMobile }) => (
+    <div className={`flex ${isMobile ? "flex-col gap-3" : "items-center gap-6"}`}>
+     
+    </div>
   );
 
-  const UserDropdown = () => (
-    <div className="flex flex-col w-64 text-sm relative">
+  const UserDropdown = ({ isMobile }) => (
+    <div className={`relative ${isMobile ? "w-full mt-2" : "w-48"}`}>
       <button
         type="button"
         onClick={() => setUserOpen(!userOpen)}
-        className="group flex items-center justify-between w-full text-left px-2 py-2 border rounded bg-white text-gray-700 border-gray-300 shadow-sm hover:bg-gray-50 focus:outline-none"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-gray-700 hover:bg-gray-100 transition w-full"
       >
-        <div className="flex items-center gap-2">
-          <img
-            className="w-6 h-6 rounded-full"
-            src={selectedUser.image}
-            alt={selectedUser.name}
-          />
-          <span>{selectedUser.name}</span>
-        </div>
-        <svg
-          width="11"
-          height="17"
-          viewBox="0 0 11 17"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M9.9 6L5.6 1 1.4 6M1.4 11l4.2 5 4.3-5"
-            stroke="#6B7280"
-            strokeOpacity="0.7"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <img
+          src={user?.avatarUrl || "https://via.placeholder.com/40"}
+          alt={user?.username}
+          className="w-7 h-7 rounded-full border border-gray-400"
+        />
+        <span className="font-medium">{user?.username}</span>
+        <FiChevronDown
+          className={`w-4 h-4 transition-transform ${userOpen ? "rotate-180" : ""}`}
+        />
       </button>
 
       {userOpen && (
-        <ul className="absolute top-12 left-0 w-full bg-white border border-gray-300 rounded shadow-md mt-1 py-2 z-10">
-          {users.map((user) => (
-            <li
-              key={user.name}
-              className={`px-2 py-2 flex items-center gap-2 cursor-pointer ${
-                user.name === selectedUser.name
-                  ? "bg-indigo-500 text-white"
-                  : "hover:bg-indigo-500 hover:text-white"
-              }`}
-              onClick={() => handleSelect(user)}
+        <ul className="absolute right-0 mt-2 w-full bg-white text-gray-700 border rounded-lg shadow-lg overflow-hidden z-20">
+          <li>
+            <Link
+              to="/sinh-vien-dashboard/thong-tin"
+              onClick={() => setUserOpen(false)}
+              className="block px-4 py-2 hover:bg-gray-100 text-black"
             >
-              <img
-                className="w-6 h-6 rounded-full"
-                src={user.image}
-                alt={user.name}
-              />
-              <span>{user.name}</span>
-            </li>
-          ))}
+              Hồ sơ
+            </Link>
+          </li>
+          <li
+            className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+            onClick={handleLogout}
+          >
+            Đăng xuất
+          </li>
         </ul>
       )}
     </div>
   );
 
   return (
-    <header className="border-b border-gray-300 bg-[#c41313]">
-        <div className="container mx-auto">
-            <header className="px-6 md:px-16 lg:px-24 xl:px-32 py-3   shadow-sm">
-            <nav className="flex items-center justify-between relative">
-                {/* Logo */}
-                <Link to="/sinh-vien-dashboard">
-                <img
-                    width={50}
-                    src="https://cdn.haitrieu.com/wp-content/uploads/2022/03/Logo-DH-Kien-Truc-Da-Nang-DAU-1024x1024.png"
-                    alt="Logo"
-                />
-                </Link>
+    <header className="bg-[#c41313] text-white shadow-md">
+      <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 py-3 relative">
+        {/* Logo */}
+        <Link to="/sinh-vien-dashboard" className="flex items-center gap-3">
+          <img
+            src="https://cdn.haitrieu.com/wp-content/uploads/2022/03/Logo-DH-Kien-Truc-Da-Nang-DAU-1024x1024.png"
+            alt="Logo"
+            className="w-12"
+          />
+          <h2 className="font-bold text-white">Sinh viên</h2>
+        </Link>
 
-                {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-8">
-                <NavLinks />
-
-
-                {/* User Dropdown */}
-                <UserDropdown />
-                </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-label="Menu"
-                className="md:hidden"
-                >
-                <svg
-                    width="21"
-                    height="15"
-                    viewBox="0 0 21 15"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <rect width="21" height="1.5" rx=".75" fill="#426287" />
-                    <rect x="8" y="6" width="13" height="1.5" rx=".75" fill="#426287" />
-                    <rect x="6" y="13" width="15" height="1.5" rx=".75" fill="#426287" />
-                </svg>
-                </button>
-
-                {/* Mobile Menu */}
-                {menuOpen && (
-                <div className="absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex flex-col items-start gap-4 px-5 text-sm md:hidden z-50">
-                    <NavLinks />
-                    <UserDropdown />
-                </div>
-                )}
-            </nav>
-            </header>
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-6">
+          <NavLinks />
+          {user && <UserDropdown />}
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden text-white focus:outline-none"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+        </button>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <div className="absolute top-16 left-0 w-full bg-[#c41313] flex flex-col gap-3 px-4 py-4 md:hidden z-30">
+            <NavLinks isMobile />
+            {user && <UserDropdown isMobile />}
+          </div>
+        )}
+      </div>
     </header>
   );
 }

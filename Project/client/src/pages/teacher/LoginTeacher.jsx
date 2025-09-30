@@ -32,7 +32,7 @@ export default function Login() {
         window.location.href = "/admin-dashboard";
       } else if (user.role === "teacher") {
 
-        window.location.href = "/giang-vien-dashboard";
+        window.location.href = "/teacher-dashboard";
       }
     } catch (err) {
       alert(err.response?.data?.message || "Đăng nhập thất bại!");

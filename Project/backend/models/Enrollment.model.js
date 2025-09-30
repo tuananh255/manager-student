@@ -8,7 +8,7 @@ const Schema = mongoose.Schema;
  */
 
 const enrollmentSchema = new Schema({
-  studentId: { type: Schema.Types.ObjectId, ref: "Student", required: true },
+  studentId: { type: Schema.Types.ObjectId, ref: "User", required: true },
   classId: { type: Schema.Types.ObjectId, ref: "ClassSection", required: true },
   enrolledAt: { type: Date, default: Date.now },
   status: { type: String, enum: ["enrolled", "dropped", "waitlisted"], default: "enrolled" },

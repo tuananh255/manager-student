@@ -3,6 +3,8 @@ import axios from "axios";
 
 export default function StudentForm({ initialData = {}, onSubmit }) {
     const [formData, setFormData] = useState({
+    username: "",
+    password: "",
     studentCode: "",
     fullName: "",
     dob: "",
@@ -41,6 +43,8 @@ export default function StudentForm({ initialData = {}, onSubmit }) {
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
       setFormData({
+        username: initialData.userId?.username || "",
+        password: "", // Không load mật khẩu (ẩn khi edit)
         studentCode: initialData.studentCode || "",
         fullName: initialData.fullName || "",
         dob: initialData.dob ? initialData.dob.split("T")[0] : "",
@@ -70,6 +74,33 @@ export default function StudentForm({ initialData = {}, onSubmit }) {
   return (
     <form onSubmit={handleSubmit} className="bg-white shadow-md rounded-lg p-6 mx-auto max-w-3xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+         {/* 🔐 Tài khoản */}
+        <div>
+          <label className="block mb-1">Tên đăng nhập</label>
+          <input
+            type="text"
+            name="username"
+            value={formData.username}
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+            required
+          />
+        </div>
+
+        {/* 🔐 Mật khẩu: luôn hiển thị (thêm + update) */}
+        <div>
+          <label className="block mb-1">Mật khẩu</label>
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            className="w-full border p-2 rounded"
+            placeholder={initialData?._id ? "Để trống nếu không đổi mật khẩu" : ""}
+            required={!initialData?._id} // bắt buộc khi thêm mới, không bắt buộc khi update
+          />
+        </div>
+
         <div>
           <label className="block mb-1">Mã SV</label>
           <input

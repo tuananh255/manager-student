@@ -1,4 +1,4 @@
-const  {User}  =require("../models")
+const  {User, Teacher}  =require("../models")
 const jwt = require("jsonwebtoken");
 const createUser = async (req, res) => {
   try {
@@ -70,18 +70,25 @@ const loginUser = async (req, res) => {
       process.env.JWT_SECRET || "mysecretkey", // key bí mật
       { expiresIn: "1d" } // hết hạn sau 1 ngày
     );
+     let teacherProfile = null;
+    if (user.role === "teacher") {
+      teacherProfile = await Teacher.findOne({ userId: user._id })
+        .select("_id teacherCode fullName facultyId majorIds");
+    }
 
     res.status(200).json({
       message: "Đăng nhập thành công!",
       token,
       user: {
         id: user._id,
+        teacherProfile,
         username: user.username,
         email: user.email,
         role: user.role,
         phone: user.phone
       }
     });
+    console.log(user)
   } catch (error) {
     console.error("Error logging in:", error);
     res.status(500).json({ message: "Lỗi server khi đăng nhập!" });

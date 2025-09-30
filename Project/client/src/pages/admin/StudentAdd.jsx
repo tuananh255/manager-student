@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import StudentForm from "../../components/admin/StudentForm";
+import toast from "react-hot-toast";
 
 export default function StudentAdd() {
   const navigate = useNavigate();
@@ -9,9 +10,10 @@ export default function StudentAdd() {
     try {
       await axios.post("http://localhost:5000/api/students", data);
       navigate("/admin-dashboard/manager-student");
+      toast.success("Thêm sinh viên thành công !")
     } catch (err) {
       console.error(err);
-      alert("Thêm sinh viên thất bại!");
+      toast.success("Thêm sinh viên thất bại!");
     }
   };
 

@@ -1,44 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { Eye } from "lucide-react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 export default function MyClasses() {
   const [classes, setClasses] = useState([]);
-
-  // Giả lập dữ liệu lớp
-  useEffect(() => {
-    const demoClasses = [
-      {
-        id: 1,
-        classCode: "WEB101",
-        courseName: "Lập trình Web 1",
-        semester: "Học kỳ 1",
-        year: "2025",
-        maxStudents: 60,
-        currentStudents: 55,
-        schedule: [
-          { dayOfWeek: 1, session: "morning", period: "Tiết 1-3", room: "A101" },
-          { dayOfWeek: 3, session: "afternoon", period: "Tiết 4-6", room: "A102" },
-        ],
-      },
-      {
-        id: 2,
-        classCode: "DB201",
-        courseName: "Cơ sở dữ liệu",
-        semester: "Học kỳ 1",
-        year: "2025",
-        maxStudents: 50,
-        currentStudents: 48,
-        schedule: [
-          { dayOfWeek: 2, session: "morning", period: "Tiết 1-3", room: "B201" },
-          { dayOfWeek: 4, session: "afternoon", period: "Tiết 4-6", room: "B202" },
-        ],
-      },
-    ];
-    setClasses(demoClasses);
-  }, []);
-
   const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+  // Giả sử teacherId được lưu trong localStorage sau khi login
+  const teacherId = localStorage.getItem("teacherId");
+
+  useEffect(() => {
+    if (!teacherId) return;
+    const fetchClasses = async () => {
+      try {
+        const res = await axios.get(`http://localhost:5000/api/classSections?teacherId=${teacherId}`);
+        setClasses(res.data);
+      } catch (err) {
+        console.error("Lỗi load lớp học phần:", err);
+      }
+    };
+    fetchClasses();
+  }, [teacherId]);
 
   return (
     <div className="p-6">
@@ -59,11 +42,11 @@ export default function MyClasses() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            {classes.map((cls) => (
-              <tr key={cls.id} className="hover:bg-gray-50">
+            {classes.length > 0 ? classes.map((cls) => (
+              <tr key={cls._id} className="hover:bg-gray-50">
                 <td className="px-6 py-4">{cls.classCode}</td>
-                <td className="px-6 py-4">{cls.courseName}</td>
-                <td className="px-6 py-4">{cls.semester} {cls.year}</td>
+                <td className="px-6 py-4">{cls.courseId?.name}</td>
+                <td className="px-6 py-4">{cls.semesterId?.name} {cls.year}</td>
                 <td className="px-6 py-4">{cls.currentStudents}/{cls.maxStudents}</td>
                 <td className="px-6 py-4">
                   <ul className="list-disc ml-5">
@@ -75,18 +58,18 @@ export default function MyClasses() {
                   </ul>
                 </td>
                 <td className="px-6 py-4">
-                  <button className="flex items-center gap-1 px-2 py-1 bg-indigo-500 text-white rounded hover:bg-indigo-600">
-                    <Link to='/teacher-dashboard/classes-detail/:id' className="flex items-center gap-1 px-2">
-                        <Eye className="w-4 h-4" /> Xem
-                    </Link>
-                  </button>
+                  <Link
+                    to={`/teacher-dashboard/classes-detail/${cls._id}`}
+                    className="flex items-center gap-1 px-2 py-1 bg-indigo-500 text-white rounded hover:bg-indigo-600"
+                  >
+                    <Eye className="w-4 h-4" /> Xem
+                  </Link>
                 </td>
               </tr>
-            ))}
-            {classes.length === 0 && (
+            )) : (
               <tr>
                 <td colSpan={6} className="text-center py-4 text-gray-500">
-                  Không có lớp nào
+                  Không có lớp nào được phân công
                 </td>
               </tr>
             )}

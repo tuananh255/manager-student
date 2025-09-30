@@ -7,5 +7,5 @@ router.get("/:id", teacherController.getTeacherById);
 router.post("/", teacherController.createTeacher);
 router.put("/:id", teacherController.updateTeacher);
 router.delete("/:id", teacherController.deleteTeacher);
-
+router.get("/by-course/:courseId", teacherController.getTeachersByCourse);
 module.exports = router;

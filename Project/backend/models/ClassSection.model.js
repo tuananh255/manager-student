@@ -11,14 +11,18 @@ const classSectionSchema = new Schema({
   courseId: { type: Schema.Types.ObjectId, ref: "Course", required: true },
   teacherId: { type: Schema.Types.ObjectId, ref: "Teacher" },
   classCode: { type: String, required: true },
-  semester: { type: String },
+  semesterId: { type: Schema.Types.ObjectId, ref: "Semester", required: true },
   year: { type: String },
   schedule: [{
-    dayOfWeek: { type: Number, enum: [1,2,3,4,5,6,7] }, // 1=Monday
-    session: { type: String, enum: ['morning','afternoon','evening'] },
-    period: { type: String },
-    room: { type: String }
+    date: { type: Date, required: true }, // ngày thực tế
+    type: { type: String, enum: ['study', 'exam'], required: true },
+    session: { type: String, enum: ['morning','afternoon','evening'], required: true },
+    period: { type: String }, // tiết 1-3, 4-6...
+    room: { type: String },
+    teacherId: { type: Schema.Types.ObjectId, ref: 'Teacher' },
+    subjectName: { type: String },
   }],
+
   location: { type: String },
   maxStudents: { type: Number, default: 60 },
   currentStudents: { type: Number, default: 0 },
